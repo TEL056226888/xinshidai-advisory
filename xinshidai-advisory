@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鑫時貸顧問中心｜個人信用貸款專業顧問</title>
+<meta name="description" content="鑫時貸顧問中心提供個人信用貸款諮詢與方案規劃服務，協助您比較多家金融機構方案、準備申請文件、掌握核貸流程。">
+<style>
+  :root{
+    --navy:#0f2740;
+    --navy-2:#16324f;
+    --navy-3:#1e4166;
+    --gold:#c8a45c;
+    --gold-soft:#e3cfa4;
+    --cream:#f8f5ef;
+    --paper:#ffffff;
+    --ink:#1b2430;
+    --muted:#5d6b7a;
+    --line:#e2ddd3;
+    --radius:14px;
+    --shadow:0 18px 44px rgba(15,39,64,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.22em;
+    color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:14px;
+  }
+  h1,h2,h3,h4{line-height:1.35;letter-spacing:.01em}
+  h2{font-size:clamp(1.6rem,3.2vw,2.35rem);font-weight:800;color:var(--navy)}
+  h3{font-size:1.12rem;font-weight:700;color:var(--navy)}
+  .lead{color:var(--muted);font-size:1.02rem}
+  .sec{padding:88px 0}
+  .sec--cream{background:var(--cream)}
+  .sec-head{max-width:760px;margin-bottom:52px}
+  .sec-head p{margin-top:16px;color:var(--muted)}
+  .rule{width:56px;height:3px;background:var(--gold);margin:22px 0 0}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+  .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+  .brand-mark{
+    width:38px;height:38px;border-radius:9px;background:var(--navy);
+    display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:1.02rem;
+    letter-spacing:.02em;
+  }
+  .brand-txt strong{display:block;font-size:1.02rem;color:var(--navy);letter-spacing:.06em;line-height:1.3}
+  .brand-txt span{display:block;font-size:.66rem;letter-spacing:.2em;color:var(--muted)}
+  .nav-links{display:flex;gap:26px;font-size:.9rem;color:var(--navy-2);font-weight:500}
+  .nav-links a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+  .nav-links a:hover{border-color:var(--gold);color:var(--navy)}
+  .nav-cta{
+    background:var(--navy);color:#fff;padding:11px 22px;border-radius:999px;
+    font-size:.88rem;font-weight:600;white-space:nowrap;transition:.2s;
+  }
+  .nav-cta:hover{background:var(--navy-3)}
+  .burger{display:none;background:none;border:0;font-size:1.5rem;color:var(--navy);cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,rgba(15,39,64,.96) 0%,rgba(15,39,64,.86) 46%,rgba(15,39,64,.42) 100%);
+  }
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .hero-inner{position:relative;z-index:2;padding:104px 0 96px;max-width:660px}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.15rem);font-weight:800;letter-spacing:.02em}
+  .hero h1 em{font-style:normal;color:var(--gold-soft)}
+  .hero p{margin-top:22px;color:#cfdae6;font-size:1.05rem;max-width:560px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:999px;
+    font-weight:700;font-size:.95rem;transition:.2s;border:1.5px solid transparent;
+  }
+  .btn-gold{background:var(--gold);color:#20180a}
+  .btn-gold:hover{background:var(--gold-soft)}
+  .btn-ghost{border-color:rgba(255,255,255,.42);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .hero-stats{
+    position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,.16);
+  }
+  .hero-stats div{padding:26px 18px;border-right:1px solid rgba(255,255,255,.12)}
+  .hero-stats div:last-child{border-right:0}
+  .hero-stats b{display:block;font-size:1.5rem;color:var(--gold-soft);font-weight:800;letter-spacing:.02em}
+  .hero-stats span{font-size:.8rem;color:#b9c8d8;letter-spacing:.04em}
+
+  /* ---------- CARDS ---------- */
+  .grid{display:grid;gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px 28px;transition:.25s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold-soft)}
+  .card p{color:var(--muted);font-size:.94rem;margin-top:10px}
+  .num{
+    display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;
+    background:rgba(200,164,92,.14);color:#8a6a24;font-weight:800;font-size:.9rem;margin-bottom:16px;
+  }
+  .icon{
+    width:46px;height:46px;border-radius:11px;background:var(--navy);
+    display:grid;place-items:center;margin-bottom:18px;
+  }
+  .icon svg{width:23px;height:23px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- SITUATIONS ---------- */
+  .sit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sit-item{
+    background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:10px;padding:24px 22px;
+  }
+  .sit-item h4{font-size:1rem;color:var(--navy);font-weight:700}
+  .sit-item p{font-size:.88rem;color:var(--muted);margin-top:8px}
+
+  /* ---------- FEATURE LIST ---------- */
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .feat > div{background:#fff;padding:30px 26px}
+  .feat h4{font-size:.95rem;color:var(--gold);letter-spacing:.1em;font-weight:700;margin-bottom:10px}
+  .feat strong{display:block;font-size:1.28rem;color:var(--navy);font-weight:800;margin-bottom:8px}
+  .feat p{font-size:.88rem;color:var(--muted)}
+
+  /* ---------- SPLIT ---------- */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+  .split p{color:var(--muted);margin-top:16px}
+  .split p + p{margin-top:12px}
+  .quote{
+    border-left:3px solid var(--gold);padding:4px 0 4px 20px;margin-top:26px;
+    color:var(--navy-2);font-weight:600;font-size:.98rem;
+  }
+
+  /* ---------- TABLE ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  table{width:100%;border-collapse:collapse;min-width:640px;font-size:.92rem}
+  th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em}
+  thead th:first-child{background:var(--navy-2)}
+  tbody th{background:var(--cream);color:var(--navy);font-weight:700;width:150px;font-size:.88rem}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td{color:var(--muted)}
+  td strong{color:var(--navy);font-weight:700}
+
+  /* ---------- STEPS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px}
+  .step-no{
+    font-size:.72rem;letter-spacing:.2em;color:var(--gold);font-weight:800;margin-bottom:12px;
+  }
+  .step h4{font-size:1.02rem;color:var(--navy);font-weight:700;margin-bottom:10px}
+  .step p{font-size:.88rem;color:var(--muted)}
+
+  /* ---------- REVIEWS ---------- */
+  .rev{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+  .stars{color:var(--gold);letter-spacing:.16em;font-size:.9rem;margin-bottom:14px}
+  .rev p{font-size:.92rem;color:var(--navy-2);line-height:1.9}
+  .rev footer{margin-top:18px;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:10px}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold-soft);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+
+  /* ---------- TRUST ---------- */
+  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .trust-item{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px}
+  .tick{
+    flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:rgba(200,164,92,.16);
+    display:grid;place-items:center;color:#8a6a24;font-weight:800;font-size:.8rem;
+  }
+  .trust-item h4{font-size:.95rem;color:var(--navy);font-weight:700}
+  .trust-item p{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:860px;margin:0 auto}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  details summary{
+    cursor:pointer;list-style:none;font-weight:700;color:var(--navy);font-size:1rem;
+    display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1;font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:14px;color:var(--muted);font-size:.93rem}
+
+  /* ---------- CTA ---------- */
+  .cta{background:var(--navy);color:#fff;padding:80px 0;position:relative;overflow:hidden}
+  .cta::before{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+    border:1px solid rgba(200,164,92,.28);border-radius:50%;
+  }
+  .cta::after{
+    content:"";position:absolute;right:-40px;bottom:-180px;width:320px;height:320px;
+    border:1px solid rgba(200,164,92,.18);border-radius:50%;
+  }
+  .cta-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+  .cta h2{color:#fff}
+  .cta p{color:#c3d1e0;margin-top:16px;max-width:520px}
+  .contact-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:30px 28px}
+  .contact-box dl{display:grid;gap:16px}
+  .contact-box dt{font-size:.74rem;letter-spacing:.16em;color:var(--gold-soft);font-weight:700}
+  .contact-box dd{font-size:1.02rem;color:#fff;font-weight:600;margin-top:2px}
+  .contact-box small{display:block;color:#9fb2c6;font-size:.78rem;margin-top:14px;line-height:1.7}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{background:#0a1c2e;color:#93a6ba;padding:56px 0 30px;font-size:.86rem}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-top h5{color:#fff;font-size:.9rem;letter-spacing:.1em;margin-bottom:14px;font-weight:700}
+  .foot-top ul{list-style:none;display:grid;gap:9px}
+  .foot-top a:hover{color:var(--gold-soft)}
+  .foot-brand p{margin-top:14px;line-height:1.9;max-width:340px}
+  .foot-bottom{padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.78rem;color:#6f8499}
+  .disclaimer{margin-top:18px;font-size:.76rem;line-height:1.85;color:#6f8499;max-width:900px}
+
+  /* ---------- NAV DROPDOWN ---------- */
+  .nav-links > a,.nav-drop > button{
+    padding:6px 0;border-bottom:2px solid transparent;transition:.2s;
+    background:none;border-top:0;border-left:0;border-right:0;font:inherit;color:inherit;
+    cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+  }
+  .nav-links > a:hover,.nav-drop > button:hover{border-color:var(--gold);color:var(--navy)}
+  .nav-drop{position:relative}
+  .nav-drop > button::after{
+    content:"";width:0;height:0;border-left:4px solid transparent;
+    border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.6;
+  }
+  .drop-panel{
+    position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 20px 44px rgba(15,39,64,.14);padding:10px;min-width:230px;
+    display:grid;gap:2px;opacity:0;visibility:hidden;transition:.18s;
+  }
+  .nav-drop:hover .drop-panel,.nav-drop:focus-within .drop-panel{
+    opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
+  }
+  .drop-panel a{padding:9px 14px;border-radius:8px;font-size:.88rem;border:0;white-space:nowrap}
+  .drop-panel a:hover{background:var(--cream);color:var(--navy)}
+
+  /* ---------- SERVICE CARDS ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .svc-card{
+    display:block;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:26px 24px;transition:.22s;
+  }
+  .svc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold-soft)}
+  .svc-card h4{font-size:1.02rem;color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .svc-card h4::after{content:"\2192";color:var(--gold);font-weight:400}
+  .svc-card p{font-size:.86rem;color:var(--muted);margin-top:8px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .nav-links{
+      display:none;position:absolute;top:74px;left:0;right:0;background:#fff;
+      flex-direction:column;align-items:stretch;gap:0;padding:12px 4vw 20px;
+      border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(15,39,64,.10);
+      max-height:calc(100vh - 74px);overflow-y:auto;
+    }
+    .nav-links.open{display:flex}
+    .nav-links > a,.nav-drop > button{padding:13px 0;border-bottom:1px solid var(--line);width:100%;justify-content:space-between}
+    .nav-drop{width:100%}
+    .drop-panel{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;border:0;border-radius:0;padding:0 0 0 14px;min-width:0;display:none}
+    .nav-drop.open .drop-panel{display:grid}
+    .nav-drop:hover .drop-panel{transform:none}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .burger{display:block}
+    .g3,.sit,.feat,.steps,.trust{grid-template-columns:repeat(2,1fr)}
+    .split,.cta-inner{grid-template-columns:1fr;gap:36px}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .hero-stats div:nth-child(2){border-right:0}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .sec{padding:64px 0}
+    .g3,.g2,.sit,.feat,.steps,.trust{grid-template-columns:1fr}
+    .hero-inner{padding:72px 0 64px}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .foot-top{grid-template-columns:1fr}
+    .nav-cta{display:none}
+    .card{padding:26px 22px}
+  }
+
+  /* ---------- BOOKING MODAL (預約諮詢 QR Code) ---------- */
+  .booking-modal{
+    position:fixed;inset:0;z-index:2000;display:none;
+    align-items:center;justify-content:center;padding:24px;
+    background:rgba(9,20,33,.72);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .booking-modal.open{display:flex;animation:bmFade .22s ease}
+  @keyframes bmFade{from{opacity:0}to{opacity:1}}
+  .booking-card{
+    position:relative;width:min(420px,100%);background:var(--paper);
+    border-radius:18px;padding:34px 30px 28px;text-align:center;
+    box-shadow:0 30px 70px rgba(9,20,33,.35);
+    animation:bmRise .26s cubic-bezier(.2,.8,.3,1);
+    max-height:calc(100vh - 48px);overflow-y:auto;
+  }
+  @keyframes bmRise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .booking-card .bm-eyebrow{
+    display:block;font-size:.72rem;letter-spacing:.22em;color:var(--gold);
+    font-weight:700;text-transform:uppercase;margin-bottom:10px;
+  }
+  .booking-card h3{font-size:1.32rem;color:var(--navy);margin-bottom:8px}
+  .booking-card p.bm-desc{font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:20px}
+  .bm-qr{
+    width:min(260px,72vw);margin:0 auto 18px;padding:12px;background:#fff;
+    border:1px solid var(--line);border-radius:14px;
+  }
+  .bm-qr img{width:100%;height:auto;display:block;border-radius:6px}
+  .bm-tip{font-size:.82rem;color:var(--muted);line-height:1.7}
+  .bm-tip strong{color:var(--navy)}
+  .bm-close{
+    position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;
+    border-radius:50%;background:rgba(15,39,64,.06);color:var(--navy);
+    font-size:1.35rem;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .18s ease,transform .18s ease;
+  }
+  .bm-close:hover{background:rgba(15,39,64,.13);transform:rotate(90deg)}
+  .bm-close:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  body.bm-lock{overflow:hidden}
+  @media (max-width:640px){
+    .booking-card{padding:30px 20px 24px;border-radius:16px}
+    .booking-card h3{font-size:1.18rem}
+    .bm-qr{width:min(230px,68vw)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">鑫</span>
+      <span class="brand-txt">
+        <strong>鑫時貸顧問中心</strong>
+        <span>XINSHIDAI ADVISORY</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">首頁</a>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false">貸款服務</button>
+        <div class="drop-panel">
+          <a href="credit-loans.html">信用貸款</a>
+          <a href="personal-loans.html">代書貸款</a>
+          <a href="two-wheeler-loans.html">機車貸款</a>
+          <a href="car-loans.html">汽車貸款</a>
+          <a href="house-loans.html">房屋貸款</a>
+          <a href="second-mortgage.html">二胎房貸</a>
+          <a href="loan-consolidation.html">貸款整合</a>
+          <a href="enterprise-loans.html">企業貸款</a>
+          <a href="loan-process.html">貸款流程</a>
+        </div>
+      </div>
+      <a href="#advantage">顧問優勢</a>
+      <a href="#faq">常見問題</a>
+      <a href="#contact">聯絡我們</a>
+    </nav>
+    <a class="nav-cta" href="#contact" data-booking>預約免費諮詢</a>
+    <button class="burger" aria-label="選單" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img class="hero-bg" src="images/hero.png" alt="鑫時貸顧問中心顧問與客戶討論貸款方案">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow">Loan Advisory Services</span>
+      <h1>讓每一筆資金需求，<br>都有<em>專業顧問</em>陪您走完</h1>
+      <p>鑫時貸顧問中心提供信用貸款、代書貸款、汽機車貸款、房屋貸款、二胎房貸、貸款整合與企業貸款諮詢。我們從您的收入結構、負債狀況與資金用途出發，協助比較多家金融機構方案、整理申請文件、掌握核貸節奏，讓您在資訊對等的前提下做出決定。</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#contact" data-booking>預約免費諮詢</a>
+        <a class="btn btn-ghost" href="#services-all">了解服務內容</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-stats">
+      <div><b>1 對 1</b><span>專屬顧問全程陪同</span></div>
+      <div><b>多家</b><span>金融機構方案比較</span></div>
+      <div><b>0 元</b><span>諮詢與評估費用</span></div>
+      <div><b>核貸後</b><span>才收取服務費用</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 適合對象 -->
+<section class="sec" id="suitable">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Who We Help</span>
+      <h2>誰適合找我們聊聊</h2>
+      <div class="rule"></div>
+      <p>信用貸款是無擔保貸款，銀行審核的重點在於收入穩定度、信用紀錄與負債比。以下情況，是我們最常協助客戶處理的起點。</p>
+    </div>
+    <div class="sit">
+      <div class="sit-item">
+        <h4>沒有貸款經驗，不知從何下手</h4>
+        <p>第一次接觸貸款，不清楚申請條件、文件與流程，需要有人從頭說明。</p>
+      </div>
+      <div class="sit-item">
+        <h4>自行送件，屢屢遭到退件</h4>
+        <p>不確定被拒的原因，也不知道該補強哪一段，需要先釐清問題再送件。</p>
+      </div>
+      <div class="sit-item">
+        <h4>與銀行往來紀錄較少</h4>
+        <p>信用往來資料不足，需要先了解如何建立可被審核的財務輪廓。</p>
+      </div>
+      <div class="sit-item">
+        <h4>各家方案眾多，難以比較</h4>
+        <p>利率、額度、期限、費用結構各不相同，需要一份可對照的整理。</p>
+      </div>
+      <div class="sit-item">
+        <h4>核貸金額與需求有落差</h4>
+        <p>核准額度不足，需要重新檢視負債結構與可行的調整方向。</p>
+      </div>
+      <div class="sit-item">
+        <h4>工作忙碌，沒有時間奔波</h4>
+        <p>需要顧問協助彙整資料、安排時程，減少往返銀行的時間成本。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 服務內容 -->
+<section class="sec sec--cream" id="service">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Service Overview</span>
+      <h2>個人信用貸款服務內容</h2>
+      <div class="rule"></div>
+      <p>信用貸款以個人信用為基礎，不需提供抵押品或第三方保證人。以下為市場上常見的方案條件範圍，實際核貸條件仍以各金融機構審核結果為準。若想了解其他貸款類型，請見上方「各項貸款服務」。</p>
+    </div>
+    <div class="feat">
+      <div>
+        <h4>服務特色</h4>
+        <strong>無須抵押品</strong>
+        <p>以個人信用與還款能力為評估基礎，不需提供擔保品即可申請。</p>
+      </div>
+      <div>
+        <h4>申請條件</h4>
+        <strong>年滿 18 歲</strong>
+        <p>具中華民國國籍、有穩定收入來源且信用紀錄正常者，多可提出申請。</p>
+      </div>
+      <div>
+        <h4>貸款額度</h4>
+        <strong>依審核而定</strong>
+        <p>市場常見上限約數百萬元，實際額度依收入、負債比與機構規範核定。</p>
+      </div>
+      <div>
+        <h4>貸款期限</h4>
+        <strong>1 至 7 年</strong>
+        <p>多數方案提供 1 年以上、最長約 7 年的還款期間，可依還款能力選擇。</p>
+      </div>
+      <div>
+        <h4>貸款利率</h4>
+        <strong>依信用評分</strong>
+        <p>分為機動利率與固定利率兩類，實際利率由機構依個人條件核定。</p>
+      </div>
+      <div>
+        <h4>還款方式</h4>
+        <strong>本息平均攤還</strong>
+        <p>多數方案採每月本金加利息平均分攤，亦有其他還款方式可選擇。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 貸款服務總覽 -->
+<section class="sec" id="services-all">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">All Services</span>
+      <h2>各項貸款服務</h2>
+      <div class="rule"></div>
+      <p>不同資金需求適合的管道不同。點選下方任一服務，可查看該項目的申請條件、額度、利率、流程與常見問題。</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card" href="credit-loans.html"><h4>信用貸款</h4><p>個人信用為基礎，無須抵押品</p></a>
+      <a class="svc-card" href="personal-loans.html"><h4>代書貸款</h4><p>不看聯徵，信用瑕疵亦可評估</p></a>
+      <a class="svc-card" href="two-wheeler-loans.html"><h4>機車貸款</h4><p>名下有機車即可評估小額週轉</p></a>
+      <a class="svc-card" href="car-loans.html"><h4>汽車貸款</h4><p>原車融資，最高可貸車價 130%</p></a>
+      <a class="svc-card" href="house-loans.html"><h4>房屋貸款</h4><p>房產抵押，額度高、利率低</p></a>
+      <a class="svc-card" href="second-mortgage.html"><h4>二胎房貸</h4><p>二順位抵押，免聯徵、額度彈性</p></a>
+      <a class="svc-card" href="loan-consolidation.html"><h4>貸款整合</h4><p>多筆債務整合為單一還款</p></a>
+      <a class="svc-card" href="enterprise-loans.html"><h4>企業貸款</h4><p>營運週轉與設備資金規劃</p></a>
+      <a class="svc-card" href="loan-process.html"><h4>貸款流程</h4><p>從諮詢到撥款的完整六步驟</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- 什麼是信貸 -->
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">What Is It</span>
+      <h2>個人信用貸款是什麼？</h2>
+      <div class="rule"></div>
+      <p>個人信用貸款是指借款人以「自身信用」為擔保，<strong>無須提供抵押品或第三方保證人</strong>，僅以個人信用評分與還款能力作為核貸依據的貸款方式，也是銀行長期以來的主要貸款型態之一。</p>
+      <p>資金運用相對靈活，但因為屬於「無擔保類型貸款」，金融機構承擔的風險較高，審核過程也會相對謹慎。審核時主要會了解借款人的<strong>職業類型、薪資收入狀況</strong>，並透過聯徵審查信用卡使用情形、負債比條件、聯徵查詢次數等。</p>
+      <p>也因為如此，信用分數較低或負債比較高的借款人，自行向銀行申貸時，常會遇到核貸利率偏高、額度不足的情況。這正是顧問可以協助的地方——先釐清條件，再決定送件策略。</p>
+      <div class="quote">先看懂自己的財務輪廓，再談方案；順序對了，結果通常也會比較好。</div>
+    </div>
+    <div>
+      <img src="images/consult.png" alt="顧問與客戶一同檢視貸款方案比較表">
+    </div>
+  </div>
+</section>
+
+<!-- 顧問優勢 -->
+<section class="sec sec--cream" id="advantage">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why Us</span>
+      <h2>鑫時貸的顧問優勢</h2>
+      <div class="rule"></div>
+      <p>我們不代辦、不代送、不代為簽署任何文件。我們做的是把資訊攤開、把流程說清楚，讓您自己做出決定。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>不受銀行營業時間限制</h3>
+        <p>線上諮詢與預約時段可依您的作息安排，不必請假跑分行。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <h3>協助比較利率結構</h3>
+        <p>把機動利率、固定利率與各項費用攤在同一張表上，避免只看廣告數字。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>站在申請人立場分析</h3>
+        <p>以您的還款能力為前提評估額度，而不是先看能核多少。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></div>
+        <h3>文件準備一次到位</h3>
+        <p>依您的職業型態列出所需文件清單，減少補件往返。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3>重視聯徵查詢次數</h3>
+        <p>送件前先評估，避免短期內多次查詢影響信用評分。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 20c0-2.2 1.3-4 3.5-4"/></svg></div>
+        <h3>核貸前不收費</h3>
+        <p>諮詢、評估與方案說明皆免費，服務費用於核貸後依約定收取。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 比較表 -->
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Comparison</span>
+      <h2>信用貸款與房屋抵押貸款比較</h2>
+      <div class="rule"></div>
+      <p>同樣是取得資金，兩者的擔保結構、審核邏輯與時間成本差異很大。先確認自己適合哪一類，再談方案。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>個人信用貸款</th>
+            <th>房屋抵押貸款</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>申請門檻</th>
+            <td>有穩定收入且能提供財力證明</td>
+            <td>名下需有不動產</td>
+          </tr>
+          <tr>
+            <th>擔保方式</th>
+            <td><strong>以個人信用為基礎，不需抵押品</strong></td>
+            <td>將房屋設定為抵押</td>
+          </tr>
+          <tr>
+            <th>利率水準</th>
+            <td>通常高於有擔保貸款，依信用評分核定</td>
+            <td>通常較低，依擔保品與機構規範而定</td>
+          </tr>
+          <tr>
+            <th>可貸額度</th>
+            <td>依收入與負債比核定，有上限</td>
+            <td>依房屋價值與成數核定</td>
+          </tr>
+          <tr>
+            <th>還款期限</th>
+            <td>多為 1 至 7 年</td>
+            <td>可長達 20 至 30 年</td>
+          </tr>
+          <tr>
+            <th>作業時間</th>
+            <td>相對較短，文件齊備後可快速進入審核</td>
+            <td>需鑑價、設定與地政作業，時間較長</td>
+          </tr>
+          <tr>
+            <th>適合情境</th>
+            <td>中短期資金需求、無不動產或不願設定抵押</td>
+            <td>大額、長期資金需求，且名下有房產</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead" style="margin-top:18px;font-size:.84rem">※ 上表為一般市場概況整理，僅供參考；實際條件依各金融機構公告與個別審核結果為準。</p>
+  </div>
+</section>
+
+<!-- 利率說明 -->
+<section class="sec sec--cream">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Interest Rate</span>
+      <h2>信貸利率怎麼算？四個影響關鍵</h2>
+      <div class="rule"></div>
+      <p>市面上看到的信貸方案，多數採機動計息，利率會隨央行政策與市場資金狀況調整。銀行計算利率通常遵循「指標利率＋加碼利率」的架構，再依個人條件核定加碼幅度。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>職業類型與收入穩定度</h3>
+        <p>金融機構放款的前提，是每月能穩定收取月付金與利息。因此任職於大型企業、軍公教、醫療體系或具專業證照者，通常較有機會取得較佳條件；收入波動較大的自營商、接案工作者，則需要更完整的財力證明。</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>信用評分與聯徵紀錄</h3>
+        <p>聯徵報告中的繳款紀錄、信用卡使用率、負債比與查詢次數，都會影響核定利率。短期內密集送件會留下多次查詢紀錄，反而可能讓審核趨嚴。</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>低利率方案並非人人適用</h3>
+        <p>條件越優惠的方案，通常申辦門檻也越高，且多數是提供給特定族群。若信用條件或收入較不理想，硬送低利方案可能導致額度被降低，甚至影響後續申辦彈性。</p>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <h3>廣告利率不等於核貸利率</h3>
+        <p>「最低 X% 起」通常是特定條件下的最低值，且優惠期間可能僅限前幾期。實際核貸利率，仍須由機構依您的收入、任職年資、信用分數綜合評估後才會確定。</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card" style="border-left:3px solid var(--gold)">
+        <h3>固定利率</h3>
+        <p>貸款期間皆採同一費率計息，還款金額可預期，但利率通常會比機動利率高一些。</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--gold)">
+        <h3>機動利率</h3>
+        <p>利率高低會隨央行政策與市場狀況調整，計息較靈活，但月付金可能變動。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 準備資料 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Documents</span>
+      <h2>申請前要準備什麼？三類必備資料</h2>
+      <div class="rule"></div>
+      <p>信用貸款不需提供抵押品，但金融機構仍會審視申請人的基本資料與還款能力。文件齊備，是縮短審核時間最直接的方法。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>雙證件正反面影本</h3>
+        <p>第一證件為身分證，第二證件可為健保卡、駕照等具本國身分證明的文件。</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>薪資與收入證明</h3>
+        <p>薪轉存摺明細可看出月收入與資金流動；扣繳憑單則顯示年收入與已扣繳稅額。兩者一併準備最完整。</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>在職證明與勞保明細</h3>
+        <p>在職證明可確認職稱與任職部門；勞保異動明細則呈現歷年投保與年資紀錄。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px;background:var(--cream);border-color:var(--line)">
+      <h3>若收入證明較不足，可補充的財力資料</h3>
+      <p style="margin-top:12px">定期存款單（存滿 6 個月、金額達一定門檻）、經常往來的存摺明細、名下不動產所有權狀等，都可作為還款能力的輔助證明。部分情況下，金融機構也可能接受具資格的保證人，但保證人同樣有條件限制，提供前應先充分評估。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 申請流程 -->
+<section class="sec sec--cream" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Process</span>
+      <h2>諮詢與申請流程</h2>
+      <div class="rule"></div>
+      <p>從第一次接觸到撥款，我們把每個階段該做的事、該準備的文件都列清楚，讓您知道現在走到哪裡。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-no">STEP 01</div>
+        <h4>聯繫顧問，說明需求</h4>
+        <p>透過電話或線上表單留下聯絡方式與資金需求，顧問會先了解您的用途、金額與時間規劃。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">STEP 02</div>
+        <h4>財務評估與文件準備</h4>
+        <p>了解工作年資、任職公司、月收入與現有負債，協助整理薪轉、勞保、扣繳等收入證明文件。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">STEP 03</div>
+        <h4>方案比較與送件策略</h4>
+        <p>依您的條件整理可行的方案組合，說明利率、額度、期限與費用差異，確認後再決定送件順序。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">STEP 04</div>
+        <h4>機構審核與照會</h4>
+        <p>金融機構調閱聯徵報告並進行電話照會，確認您了解方案內容、申請金額與資金用途。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">STEP 05</div>
+        <h4>核貸結果與對保簽約</h4>
+        <p>通知核貸結果，確認額度、利率、期限與計息方式；若需補件可於此時提出。確認後辦理對保與簽約。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">STEP 06</div>
+        <h4>撥款入帳</h4>
+        <p>完成對保與簽約後，款項依約定撥入您指定的帳戶，後續按還款計畫繳款。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 品牌理念 -->
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      <img src="images/hero.png" alt="鑫時貸顧問中心辦公室諮詢場景">
+    </div>
+    <div>
+      <span class="eyebrow">Our Philosophy</span>
+      <h2>品牌理念</h2>
+      <div class="rule"></div>
+      <p>鑫時貸顧問中心成立的初衷很單純：<strong>讓貸款這件事變得可以被理解。</strong>多數人第一次接觸貸款時，面對的是大量專有名詞、彼此矛盾的廣告數字，以及不知道該問誰的焦慮。</p>
+      <p>我們相信，好的顧問不是幫您「想辦法過件」，而是幫您<strong>先看懂自己的財務狀況</strong>，再從可行的選項中，挑一個還得起、也划得來的方案。如果現階段條件不適合申貸，我們也會直接說明，並提供改善方向。</p>
+      <p>從諮詢到撥款，全程由同一位顧問陪同。您不需要重複說明自己的狀況，也不會在流程中被轉手給不認識的人。</p>
+      <div class="quote">陪伴，是我們唯一想提供的服務方式。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 客戶回饋 -->
+<section class="sec sec--cream">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Client Feedback</span>
+      <h2>客戶回饋</h2>
+      <div class="rule"></div>
+      <p>以下是顧問服務過程中，客戶最常提到的感受。為保護當事人隱私，姓名均以化名呈現。</p>
+    </div>
+    <div class="grid g3">
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>「一開始對整個流程完全沒概念，顧問從頭解釋每個階段要做什麼，也告訴我哪些文件可以先準備。最實際的是，他直接跟我說我目前的負債比偏高，建議先調整再送件，而不是急著幫我辦。」</p>
+        <footer><span class="avatar">陳</span><span>陳小姐・上班族</span></footer>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>「之前自己跑了兩家銀行都被婉拒，也不知道原因。顧問幫我把聯徵報告調出來一起看，才發現是短期查詢次數太多。等了一段時間重新規劃後，這次順利很多。」</p>
+        <footer><span class="avatar">林</span><span>林先生・製造業主管</span></footer>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>「我是接案工作者，收入不固定，本來以為很難辦。顧問請我整理近一年的存摺往來和扣繳憑單，把收入輪廓講清楚，最後核下來的額度比我自己預期的好。」</p>
+        <footer><span class="avatar">黃</span><span>黃小姐・自由工作者</span></footer>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:20px;font-size:.82rem">※ 以上回饋為服務情境示意，實際內容請依您自身狀況評估；正式對外使用前建議替換為經客戶同意的真實回饋。</p>
+  </div>
+</section>
+
+<!-- 合法承諾 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Our Commitments</span>
+      <h2>我們的服務承諾</h2>
+      <div class="rule"></div>
+      <p>貸款市場資訊混雜，以下六點是我們對每一位諮詢者的基本承諾。</p>
+    </div>
+    <div class="trust">
+      <div class="trust-item">
+        <span class="tick">✓</span>
+        <div>
+          <h4>實體據點，公開營業</h4>
+          <p>設有實體辦公據點，公司資訊可公開查驗。</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="tick">✓</span>
+        <div>
+          <h4>加密網站，重視個資</h4>
+          <p>網站採 HTTPS 加密傳輸，諮詢內容不對外揭露。</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="tick">✓</span>
+        <div>
+          <h4>不主動打擾</h4>
+          <p>非經您填表或來電，不以任何管道主動聯繫。</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="tick">✓</span>
+        <div>
+          <h4>費用說明清楚</h4>
+          <p>服務費用於核貸後依約定收取，事前完整告知。</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="tick">✓</span>
+        <div>
+          <h4>不代辦、不代簽</h4>
+          <p>所有文件由您本人確認與簽署，我們僅提供諮詢與協助。</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="tick">✓</span>
+        <div>
+          <h4>不誇大、不保證過件</h4>
+          <p>核貸結果由金融機構決定，我們不做任何過件保證。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec--cream" id="faq">
+  <div class="wrap">
+    <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow">FAQ</span>
+      <h2>常見問題</h2>
+      <div class="rule" style="margin:22px auto 0"></div>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>申請信用貸款會影響信用分數嗎？</summary>
+        <p>每次申請貸款，金融機構都會向聯徵中心調閱紀錄，短期內查詢次數增加，信用分數可能暫時下降。不過只要按時繳款，隨著還款紀錄累積，分數通常會逐步回升。建議三個月內的申貸次數不要過於密集，並在送件前先評估可行性。</p>
+      </details>
+      <details>
+        <summary>沒有薪轉證明，還能申請嗎？</summary>
+        <p>可以評估，但需要其他財力佐證。例如扣繳憑單、年度所得清單、經常往來的存摺明細、定期存款單，或名下不動產資料。自營商與接案工作者通常需要準備較長時間的往來紀錄，以呈現穩定的收入輪廓。</p>
+      </details>
+      <details>
+        <summary>顧問會幫我送件或代辦嗎？</summary>
+        <p>不會。我們提供的是諮詢、條件評估與方案比較，所有申請文件由您本人確認與簽署，送件也由您本人或直接對金融機構辦理。我們不代辦、不代簽，也不代為保管您的證件正本。</p>
+      </details>
+      <details>
+        <summary>什麼時候需要付費？</summary>
+        <p>諮詢、財務評估與方案說明皆為免費。若後續委託顧問協助規劃並順利核貸，服務費用依雙方事前約定的方式與金額收取，不會在核貸前要求支付任何費用。</p>
+      </details>
+      <details>
+        <summary>核貸額度是怎麼決定的？</summary>
+        <p>主要看三個面向：一是無擔保負債總額與平均月收入的比例（DBR），二是每月債務支出占月收入的比例，三是總資產負債比。此外，信用評分、任職年資與職業類型也會納入綜合評估。實際額度由各金融機構核定。</p>
+      </details>
+      <details>
+        <summary>如果條件不適合，顧問會怎麼處理？</summary>
+        <p>我們會直接說明目前不適合申貸的原因，並提供可行的改善方向，例如降低信用卡循環餘額、減少短期查詢次數、補強收入證明等。與其勉強送件留下紀錄，不如先把條件調整好。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap cta-inner">
+    <div>
+      <span class="eyebrow">Free Consultation</span>
+      <h2>先聊聊，再決定</h2>
+      <p>不需要準備任何文件，也不用先填寫個人資料。告訴我們您的資金需求與時間規劃，顧問會先說明可行的方向，再由您決定是否繼續。</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="tel:0928367716" data-phone>電話諮詢</a>
+      </div>
+    </div>
+    <div class="contact-box">
+      <dl>
+        <div>
+          <dt>服務專線</dt>
+          <dd><a href="tel:0928367716" style="color:inherit;text-decoration:none">0928-367-716</a></dd>
+        </div>
+        <div>
+          <dt>服務信箱</dt>
+          <dd><a href="mailto:tel056226888@gmail.com" style="color:inherit;text-decoration:none;word-break:break-all">tel056226888@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>服務時間</dt>
+          <dd>週一至週五 09:00–18:00</dd>
+        </div>
+        <div>
+          <dt>辦公據點</dt>
+          <dd>雲林縣虎尾鎮惠來里惠來145號</dd>
+        </div>
+      </dl>
+      <small>來電或來信後，將由顧問於服務時間內與您聯繫，說明可行的方向與應備資料。</small>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" style="margin-bottom:6px">
+          <span class="brand-mark">鑫</span>
+          <span class="brand-txt">
+            <strong style="color:#fff">鑫時貸顧問中心</strong>
+            <span style="color:#7d93a8">XINSHIDAI ADVISORY</span>
+          </span>
+        </a>
+        <p>專注於個人信用貸款諮詢與財務條件評估，協助您在充分理解方案的前提下，做出適合自己的決定。</p>
+      </div>
+      <div>
+        <h5>貸款服務</h5>
+        <ul>
+          <li><a href="credit-loans.html">信用貸款</a></li>
+          <li><a href="personal-loans.html">代書貸款</a></li>
+          <li><a href="two-wheeler-loans.html">機車貸款</a></li>
+          <li><a href="car-loans.html">汽車貸款</a></li>
+          <li><a href="house-loans.html">房屋貸款</a></li>
+          <li><a href="second-mortgage.html">二胎房貸</a></li>
+          <li><a href="loan-consolidation.html">貸款整合</a></li>
+          <li><a href="enterprise-loans.html">企業貸款</a></li>
+          <li><a href="loan-process.html">貸款流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>聯絡資訊</h5>
+        <ul>
+          <li>電話：<a href="tel:0928367716" style="color:inherit">0928-367-716</a></li>
+          <li>信箱：<a href="mailto:tel056226888@gmail.com" style="color:inherit;word-break:break-all">tel056226888@gmail.com</a></li>
+          <li>時間：週一至週五 09:00–18:00</li>
+          <li>地址：雲林縣虎尾鎮惠來里惠來145號</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 鑫時貸顧問中心 XINSHIDAI ADVISORY. All rights reserved.</span>
+      <span>本網站內容僅供參考，不構成任何貸款核准之保證。</span>
+    </div>
+    <p class="disclaimer">
+      注意事項：本頁面所述之利率、額度、期限與費用，均為市場一般概況之整理，非特定方案之要約。實際核貸條件（含利率、額度、期限及相關費用）悉依各金融機構審核結果與契約約定為準。信用貸款屬無擔保貸款，請審慎評估自身還款能力，避免過度負債。若有還款困難，請及早與往來金融機構協商。本頁面之客戶回饋為情境示意內容，實際服務內容以雙方約定為準。
+    </p>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" aria-hidden="true">
+  <div class="booking-card">
+    <button class="bm-close" type="button" aria-label="關閉視窗">&times;</button>
+    <span class="bm-eyebrow">Free Consultation</span>
+    <h3 id="bookingTitle">預約免費諮詢</h3>
+    <p class="bm-desc">用手機掃描下方 QR Code，即可加入顧問的 LINE 並預約時段。</p>
+    <div class="bm-qr"><img src="images/booking-qr.jpg" alt="鑫時貸顧問中心預約諮詢 QR Code"></div>
+    <p class="bm-tip">掃描後請留下<strong>姓名</strong>與<strong>想諮詢的貸款項目</strong>，顧問會於服務時間內與您聯繫。</p>
+  </div>
+</div>
+
+<!-- PHONE MODAL -->
+<div class="booking-modal" id="phoneModal" role="dialog" aria-modal="true" aria-labelledby="phoneTitle" aria-hidden="true">
+  <div class="booking-card">
+    <button class="bm-close" type="button" aria-label="關閉視窗">&times;</button>
+    <span class="bm-eyebrow">Phone Consultation</span>
+    <h3 id="phoneTitle">電話諮詢</h3>
+    <p class="bm-desc">用手機掃描下方 QR Code，即可加入顧問的 LINE 直接聯繫；也可以直接撥打服務專線。</p>
+    <div class="bm-qr"><img src="images/phone-qr.jpg" alt="鑫時貸顧問中心電話諮詢 QR Code"></div>
+    <p class="bm-tip">服務專線 <strong>0928-367-716</strong>，服務時間內由顧問為您說明。</p>
+  </div>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
